@@ -21,9 +21,14 @@ public class AulajpaApplication {
 		System.err.println();
 		System.err.println();
 		System.err.println();
-		System.err.println(em.find(Pessoa.class, 2));	// find a Pessoa with id 2 
+		System.err.println("Iniciando o exemplo de JPA");
+		System.err.println();
+		Pessoa pessoa = em.find(Pessoa.class, 2);	// find a Pessoa with id 2 
 
-
+		em.remove(pessoa); // remove the Pessoa with id 2
+		em.getTransaction().begin(); // begin transaction
+		em.getTransaction().commit(); // commit transaction
+		System.out.println("Pessoa removida: " + pessoa);
 		// close the EntityManagerFactory when done
 		em.close();
 		emf.close();
